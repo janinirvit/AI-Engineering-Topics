@@ -158,6 +158,9 @@ Shows how to add structured logging/observability around LLM calls (useful for d
 
 ### `langchain_apps/`
 Complete, production-ready LangChain applications demonstrating practical AI workflows.
+
+#### `news_summarizer/`
+News article summarization application with CLI and web UI.
 - **`news_summarizer.py`** — The `NewsArticleSummarizer` class fetches news articles from URLs and summarizes them using OpenAI's GPT models with a map-reduce chain strategy. Features include:
   - Automatic article fetching and parsing via the `newspaper` library
   - Configurable summarization styles ("detailed" or "concise")
@@ -166,8 +169,21 @@ Complete, production-ready LangChain applications demonstrating practical AI wor
   - Rich output including article metadata (title, authors, publish date) alongside summaries
   - Easily extended to support additional LLM providers
 - **`streamlit_article_summarizer.py`** — Streamlit web UI built on top of `news_summarizer.py`, letting you paste an article URL, pick a model and chain type (`stuff`, `map_reduce`, `refine`), view the resulting summary alongside article metadata, and export it to a text file.
+- **`ARTICLE_SUMMARIZER_README.md`**, **`STREAMLIT_SETUP_GUIDE.md`** — Detailed feature documentation and full setup/configuration guide for the news summarizer app.
+
+#### `youtube_video_summarizer/`
+YouTube video summarization application.
+- **`youtube_video_summarizer.py`** — Fetches YouTube video transcripts and generates concise summaries using LangChain's summarization chains. Supports multiple chain types and models for flexible summarization strategies.
+
+#### `voice_assistance/`
+Voice-enabled AI assistant application with knowledge base integration.
+- **`voice_assis.py`** — Interactive voice assistant that accepts voice input, processes queries through a knowledge base, and generates responses. Features speech recognition and text-to-speech synthesis.
+- **`knowledge_base/`** — ChromaDB vector database storing documents for retrieval and augmented generation.
+- **`VOICE_ID_REFERENCE.md`**, **`ERROR_FIXES.md`**, **`FIX_SUMMARY.md`**, **`SOLUTION_SUMMARY.md`** — Configuration references and troubleshooting guides for the voice assistant.
+
+#### Root-level files
 - **`test_chain_types.py`** — Unit tests covering chain-type validation, parameter storage, case-insensitivity, and the returned summary dictionary structure for `NewsArticleSummarizer`. Run with `python langchain_apps/test_chain_types.py`.
-- **`README.md`**, **`ARTICLE_SUMMARIZER_README.md`**, **`QUICK_START.md`**, **`STREAMLIT_SETUP_GUIDE.md`** — Overview, detailed feature documentation, a 5-minute quick-start guide, and a full setup/configuration guide for the news summarizer app.
+- **`README.md`**, **`QUICK_START.md`** — Overview and 5-minute quick-start guide for langchain_apps.
 
 ### `rag_fundamentals/`
 End-to-end examples of Retrieval-Augmented Generation (RAG): embedding documents, storing them in a vector database (ChromaDB), retrieving relevant context for a query, and augmenting an LLM prompt with that context.
