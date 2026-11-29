@@ -126,17 +126,10 @@ Fast 5-minute guide:
 from news_summarizer import NewsArticleSummarizer
 
 # Initialize
-summarizer = NewsArticleSummarizer(
-    model_type="openai",
-    model_name="gpt-4o-mini",
-    chain_type="map_reduce"
-)
+summarizer = NewsArticleSummarizer(model_type="openai", model_name="gpt-4o-mini", chain_type="map_reduce")
 
 # Summarize
-result = summarizer.summarize_article(
-    url="https://example.com/article",
-    summary_type="detailed"
-)
+result = summarizer.summarize_article(url="https://example.com/article", summary_type="detailed")
 
 print(f"Title: {result['title']}")
 print(f"Summary: {result['summary']}")
@@ -170,10 +163,10 @@ ARTICLE_CHUNK_OVERLAP=200
 ```python
 # Default settings
 summarizer = NewsArticleSummarizer(
-    api_key=None,                    # Uses OPENAI_API_KEY env var
-    model_type="openai",             # "openai" or "ollama"
-    model_name="gpt-4o-mini",        # Model name
-    chain_type="map_reduce"          # "stuff", "map_reduce", "refine"
+    api_key=None,  # Uses OPENAI_API_KEY env var
+    model_type="openai",  # "openai" or "ollama"
+    model_name="gpt-4o-mini",  # Model name
+    chain_type="map_reduce",  # "stuff", "map_reduce", "refine"
 )
 ```
 
@@ -206,13 +199,13 @@ ALL 4 TESTS PASSED!
 The `summarize_article()` method returns a dictionary with:
 ```python
 {
-    "title": str,              # Article title
-    "authors": list,           # List of authors
+    "title": str,  # Article title
+    "authors": list,  # List of authors
     "publish_date": datetime,  # Publication date
-    "summary": dict,           # LangChain summary result
-    "url": str,                # Source URL
-    "model_info": dict,        # Model used (type, name)
-    "chain_type": str,         # Chain type used
+    "summary": dict,  # LangChain summary result
+    "url": str,  # Source URL
+    "model_info": dict,  # Model used (type, name)
+    "chain_type": str,  # Chain type used
 }
 ```
 

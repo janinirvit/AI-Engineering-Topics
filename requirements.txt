@@ -7,8 +7,18 @@ streamlit
 torch
 transformers
 pypdf2
+
+
+faiss-cpu
 unstructured
 selenium
 newspaper3k
 lxml-html-clean
 langchain-classic
+# youtube downloader
+yt_dlp
+
+# voice assistance RAG workflow
+soundfile
+sounddevice
+elevenlabs
