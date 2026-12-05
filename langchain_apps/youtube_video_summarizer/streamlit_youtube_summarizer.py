@@ -1,9 +1,15 @@
 import os
+import sys
 import tempfile
 from typing import Optional
+from pathlib import Path
 
 import streamlit as st
 from dotenv import load_dotenv
+
+# Add parent directory to path for imports
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from streamlit_theme import apply_theme
 from youtube_video_summarizer import YoutubeVideoSummarizer
 
 load_dotenv()
@@ -16,104 +22,8 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# Custom CSS for professional styling
-st.markdown(
-    """
-    <style>
-    /* Main container styling */
-    .stApp {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    }
-    
-    /* Header styling */
-    .header-container {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        padding: 2rem;
-        border-radius: 10px;
-        margin-bottom: 2rem;
-        text-align: center;
-        color: white;
-    }
-    
-    .header-container h1 {
-        margin: 0;
-        font-size: 2.5rem;
-        font-weight: bold;
-    }
-    
-    .header-container p {
-        margin: 0.5rem 0 0 0;
-        font-size: 1.1rem;
-        opacity: 0.9;
-    }
-    
-    /* Summary box styling */
-    .summary-box {
-        background: white;
-        padding: 1.5rem;
-        border-radius: 8px;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        margin: 1rem 0;
-    }
-    
-    /* Transcript box styling */
-    .transcript-box {
-        background: #f8f9fa;
-        padding: 1rem;
-        border-radius: 8px;
-        border-left: 4px solid #667eea;
-        margin: 1rem 0;
-        max-height: 400px;
-        overflow-y: auto;
-    }
-    
-    /* Model info styling */
-    .model-info {
-        background: #e8f4f8;
-        padding: 1rem;
-        border-radius: 8px;
-        border-left: 4px solid #17a2b8;
-        margin: 1rem 0;
-    }
-    
-    /* Success message */
-    .success-message {
-        background: #d4edda;
-        padding: 1rem;
-        border-radius: 8px;
-        border-left: 4px solid #28a745;
-        margin: 1rem 0;
-        color: #155724;
-    }
-    
-    /* Error message */
-    .error-message {
-        background: #f8d7da;
-        padding: 1rem;
-        border-radius: 8px;
-        border-left: 4px solid #dc3545;
-        margin: 1rem 0;
-        color: #721c24;
-    }
-    
-    /* Button styling */
-    .stButton > button {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        border: none;
-        border-radius: 5px;
-        font-weight: bold;
-        padding: 0.5rem 1.5rem;
-        transition: transform 0.2s;
-    }
-    
-    .stButton > button:hover {
-        transform: scale(1.05);
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
+# Apply unified dark theme
+apply_theme()
 
 # Initialize session state
 if "summarizer" not in st.session_state:

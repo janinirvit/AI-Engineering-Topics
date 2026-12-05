@@ -1,5 +1,7 @@
 import os
+import sys
 import tempfile
+from pathlib import Path
 from typing import List
 
 import sounddevice as sd
@@ -21,7 +23,17 @@ from langchain_core.documents import Document
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
+# Add parent directory to path for imports
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from streamlit_theme import apply_theme
+
 load_dotenv()
+
+# Streamlit page configuration
+st.set_page_config(page_title="Voice RAG Assistant", layout="wide", initial_sidebar_state="expanded")
+
+# Apply unified dark theme
+apply_theme()
 
 
 class DocumentProcessor:
@@ -273,8 +285,6 @@ def setup_knowledge_base():
 
 
 def main():
-    st.set_page_config(page_title="Voice RAG Assistant", layout="wide")
-
     # Check for API keys
     elevenlabs_api_key = os.getenv("ELEVEN_LABS_API_KEY")
     openai_api_key = os.getenv("OPENAI_API_KEY")

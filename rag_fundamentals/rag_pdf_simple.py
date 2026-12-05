@@ -1,5 +1,7 @@
 import os
+import sys
 import uuid
+from pathlib import Path
 
 import chromadb
 import streamlit as st
@@ -7,7 +9,18 @@ from chromadb.utils import embedding_functions
 from dotenv import load_dotenv
 from openai import OpenAI
 
+# Add langchain_apps to path for imports
+sys.path.insert(0, str(Path(__file__).parent.parent / "langchain_apps"))
+from streamlit_theme import apply_theme
+
 load_dotenv()
+
+# Streamlit page configuration
+st.set_page_config(page_title="PDF RAG System", page_icon="📄", layout="wide", initial_sidebar_state="expanded")
+
+# Apply unified dark theme
+apply_theme()
+
 CHUNK_SIZE = 1000
 CHUNK_OVERLAP = 200
 api_key = os.getenv("OPENAI_API_KEY")

@@ -1,5 +1,7 @@
 import csv
 import os
+import sys
+from pathlib import Path
 
 import chromadb
 import pandas as pd
@@ -7,7 +9,20 @@ from chromadb.utils import embedding_functions
 from dotenv import load_dotenv
 from openai import OpenAI
 
+# Add langchain_apps to path for imports
+sys.path.insert(0, str(Path(__file__).parent.parent / "langchain_apps"))
+
 load_dotenv()
+
+# Streamlit page configuration and theme
+def setup_streamlit():
+    import streamlit as st
+    st.set_page_config(page_title="RAG Pipeline for Space Facts", layout="wide", initial_sidebar_state="expanded")
+    
+    # Import and apply theme
+    from streamlit_theme import apply_theme
+    apply_theme()
+
 api_key = os.getenv("OPENAI_API_KEY")
 
 
@@ -191,8 +206,10 @@ def rag_pipeline(query, collection, llm_model, top_k=2):
 
 def streamlit_app():
     import streamlit as st
-
-    st.set_page_config(page_title="RAG Pipeline for Space Facts", layout="wide")
+    from streamlit_theme import apply_theme
+    
+    # Setup page config and theme
+    setup_streamlit()
     st.title("RAG Pipeline for Space Facts")
 
     st.sidebar.title("Model Selection")
