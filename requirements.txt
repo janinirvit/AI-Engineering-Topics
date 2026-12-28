@@ -23,3 +23,8 @@ soundfile
 sounddevice
 elevenlabs
 langchain_chroma
+
+# Reranking
+cohere
+torch
+sentence-transformers

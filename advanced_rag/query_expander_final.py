@@ -3,7 +3,6 @@ import shutil
 from typing import Any, Dict, List, Tuple
 
 import streamlit as st  # Optional for visualization
-from chromadb.config import Settings
 from dotenv import load_dotenv
 from langchain_chroma import Chroma  # Updated import
 from langchain_community.document_loaders import DirectoryLoader, PyPDFLoader
@@ -43,11 +42,9 @@ class ChromaDBManager:
 
             # Get collection info safely
             try:
-                collection_size = (
-                    len(vector_store.get()["ids"]) if vector_store.get() else 0
-                )
+                collection_size = len(vector_store.get()["ids"]) if vector_store.get() else 0
                 print(f"Collection size: {collection_size} documents")
-            except:
+            except Exception:
                 print("New collection created")
 
             return vector_store
@@ -87,9 +84,7 @@ class DocumentProcessor:
                 st.warning("No PDF files found in directory")
                 return []
 
-            loader = DirectoryLoader(
-                pdf_directory, glob="**/*.pdf", loader_cls=PyPDFLoader
-            )
+            loader = DirectoryLoader(pdf_directory, glob="**/*.pdf", loader_cls=PyPDFLoader)
             st.info(f"Found {len(pdf_files)} PDF files")
             documents = loader.load()
             st.success(f"Loaded {len(documents)} documents")
@@ -108,9 +103,7 @@ class DocumentProcessor:
             st.error(f"Error splitting documents: {str(e)}")
             return documents
 
-    def process_and_store(
-        self, documents: List[Document], vector_store: Chroma
-    ) -> bool:
+    def process_and_store(self, documents: List[Document], vector_store: Chroma) -> bool:
         """Process documents and store in vector store."""
         try:
             if not documents:
@@ -163,12 +156,8 @@ class QueryExpander:
             List of query variations including the original
         """
         try:
-            response = self.llm.invoke(
-                self.query_expansion_prompt.format(question=question)
-            )
-            variations = [
-                line.split(". ")[1] for line in response.content.strip().split("\n")
-            ]
+            response = self.llm.invoke(self.query_expansion_prompt.format(question=question))
+            variations = [line.split(". ")[1] for line in response.content.strip().split("\n")]
             variations.append(question)
             return variations
         except Exception as e:
@@ -184,13 +173,9 @@ class QueryExpansionRAG:
     def __init__(self, vector_store: Chroma):
         self.vector_store = vector_store
         self.query_expander = QueryExpander()
-        self.retriever = vector_store.as_retriever(
-            search_type="similarity", search_kwargs={"k": 5}
-        )
+        self.retriever = vector_store.as_retriever(search_type="similarity", search_kwargs={"k": 5})
 
-    def retrieve_with_expansion(
-        self, question: str, top_k: int = 5
-    ) -> Dict[str, List[Document]]:
+    def retrieve_with_expansion(self, question: str, top_k: int = 5) -> Dict[str, List[Document]]:
         """
         Retrieve documents using query expansion.
 
@@ -296,9 +281,7 @@ class AnswerGenerator:
         formatted_context = "\n".join(citation_chunks)
         return formatted_context, citation_map
 
-    def generate_answer(
-        self, question: str, results: Dict[str, List[Document]]
-    ) -> Dict[str, Any]:
+    def generate_answer(self, question: str, results: Dict[str, List[Document]]) -> Dict[str, Any]:
         """
         Generate final answer from multiple search results with citations.
 
@@ -315,9 +298,7 @@ class AnswerGenerator:
 
             # Generate answer using LLM
             response = self.llm.invoke(
-                self.answer_generation_prompt.format(
-                    question=question, formatted_context=formatted_context
-                )
+                self.answer_generation_prompt.format(question=question, formatted_context=formatted_context)
             )
 
             return {
@@ -360,9 +341,7 @@ def main():
     st.sidebar.title("Controls")
 
     # File uploader for PDFs
-    uploaded_files = st.sidebar.file_uploader(
-        "Upload PDF files", type="pdf", accept_multiple_files=True
-    )
+    uploaded_files = st.sidebar.file_uploader("Upload PDF files", type="pdf", accept_multiple_files=True)
 
     if uploaded_files:
         st.sidebar.success(f"Uploaded {len(uploaded_files)} files")
@@ -411,9 +390,7 @@ def main():
 
                 if documents:
                     splits = doc_processor.split_documents(documents)
-                    success = doc_processor.process_and_store(
-                        splits, st.session_state.vector_store
-                    )
+                    success = doc_processor.process_and_store(splits, st.session_state.vector_store)
                     if success:
                         st.sidebar.success("Documents processed successfully!")
                     else:
@@ -452,26 +429,20 @@ def main():
                     # Search with each expanded query
                     all_results = {}
                     for exp_query in expanded_queries:
-                        results = st.session_state.vector_store.similarity_search(
-                            exp_query, k=k
-                        )
+                        results = st.session_state.vector_store.similarity_search(exp_query, k=k)
                         all_results[exp_query] = results
 
                     # Generate final answer with citations
                     st.subheader("📝 Detailed Analysis")
                     with st.spinner("Generating comprehensive answer..."):
-                        response_data = answer_generator.generate_answer(
-                            query, all_results
-                        )
+                        response_data = answer_generator.generate_answer(query, all_results)
 
                         # Display the answer
                         st.markdown(response_data["answer"])
 
                         # Display citations
                         st.subheader("📚 Source Citations")
-                        for citation_id, citation_data in response_data[
-                            "citations"
-                        ].items():
+                        for citation_id, citation_data in response_data["citations"].items():
                             with st.expander(f"{citation_id} - Click to view source"):
                                 st.markdown("**Excerpt:**")
                                 st.markdown(f"```\n{citation_data['content']}\n```")
@@ -481,9 +452,7 @@ def main():
                                 # Option to view full content
                                 if st.button(f"View Full Content for {citation_id}"):
                                     st.markdown("**Full Content:**")
-                                    st.markdown(
-                                        f"```\n{citation_data['full_content']}\n```"
-                                    )
+                                    st.markdown(f"```\n{citation_data['full_content']}\n```")
 
                     # Option to view all search results
                     with st.expander("🔎 View All Search Results"):
@@ -518,9 +487,7 @@ def main():
                         )
 
                         final_response = ChatOpenAI(temperature=0, model="gpt-4o-mini", reasoning_effort=None).invoke(
-                            final_prompt.format(
-                                question=query, detailed_answer=response_data["answer"]
-                            )
+                            final_prompt.format(question=query, detailed_answer=response_data["answer"])
                         )
 
                         # Display final answer in a highlighted box
@@ -552,7 +519,7 @@ def main():
         try:
             doc_count = len(st.session_state.vector_store.get()["ids"])
             st.sidebar.info(f"Documents in database: {doc_count}")
-        except:
+        except Exception:
             st.sidebar.info("Database is empty")
     else:
         st.sidebar.warning("System not initialized")
