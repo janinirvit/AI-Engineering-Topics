@@ -122,12 +122,7 @@ In your response, consider including:
 - Conclude by inviting any follow-up questions or providing encouragement for the user’s pursuit of information."""
     )
 
-    chain = (
-        {"context": retriever, "question": RunnablePassthrough()}
-        | prompt
-        | llm
-        | StrOutputParser()
-    )
+    chain = {"context": retriever, "question": RunnablePassthrough()} | prompt | llm | StrOutputParser()
     return chain, retriever
 
 

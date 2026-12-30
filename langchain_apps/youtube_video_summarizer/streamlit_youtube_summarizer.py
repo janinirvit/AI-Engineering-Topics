@@ -1,8 +1,6 @@
-import os
 import sys
-import tempfile
-from typing import Optional
 from pathlib import Path
+from typing import Optional
 
 import streamlit as st
 from dotenv import load_dotenv
@@ -154,8 +152,8 @@ def main():
                     f"""
                     <div class="model-info">
                         <strong>Current Configuration:</strong><br>
-                        <strong>LLM:</strong> {model_info['llm_type']} ({model_info['llm_model']})<br>
-                        <strong>Embeddings:</strong> {model_info['embedding_type']}
+                        <strong>LLM:</strong> {model_info["llm_type"]} ({model_info["llm_model"]})<br>
+                        <strong>Embeddings:</strong> {model_info["embedding_type"]}
                     </div>
                     """,
                     unsafe_allow_html=True,
@@ -197,8 +195,8 @@ def main():
             st.info(
                 f"""
                 **Current Model:**
-                - LLM: {model_info['llm_model']}
-                - Embedding: {model_info['embedding_type']}
+                - LLM: {model_info["llm_model"]}
+                - Embedding: {model_info["embedding_type"]}
                 """
             )
 
@@ -279,15 +277,15 @@ def main():
 YouTube Video Summary
 =====================
 
-Title: {result['title']}
+Title: {result["title"]}
 
 Summary:
 --------
-{result['summary']}
+{result["summary"]}
 
 Transcript:
 -----------
-{result['full_transcript']}
+{result["full_transcript"]}
 """
                 st.download_button(
                     label="📄 Download Summary (TXT)",

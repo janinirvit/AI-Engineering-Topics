@@ -430,15 +430,16 @@ def apply_theme():
     """
     Apply the dark theme to a Streamlit app.
     Call this function in your Streamlit app after st.set_page_config()
-    
+
     Example:
         import streamlit as st
         from streamlit_theme import apply_theme
-        
+
         st.set_page_config(page_title="My App", layout="wide")
         apply_theme()
     """
     import streamlit as st
+
     st.markdown(DARK_THEME_CSS, unsafe_allow_html=True)
 
 

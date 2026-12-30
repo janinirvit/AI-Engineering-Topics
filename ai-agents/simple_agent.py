@@ -1,4 +1,5 @@
 import os
+import re
 
 from dotenv import load_dotenv
 from openai import OpenAI
@@ -102,7 +103,8 @@ Observation: The combined mass is 6.61371 × 10^24 kg
 
 Answer: The combined mass of Earth and Mars is 6.61371 × 10^24 kg
 
-Now it's your turn. Begin every reply with Thought:, then an Action line and PAUSE, until you have every Observation you need.
+Now it's your turn. Begin every reply with Thought:, then an Action line and PAUSE,
+until you have every Observation you need.
 """.strip()  # gpt-6-luna needs the last line above, or it answers from memory and skips the actions
 
 
@@ -192,8 +194,6 @@ agent = Agent(system=prompt)
 
 # ----- Final solution - Automate our AI Agent ------
 # Create a loop to automate the agent until the agent returns an answer
-
-import re
 
 action_re = re.compile(r"^Action: (\w+): (.*?)\s*$")  # \s* drops trailing spaces gpt-6-luna sometimes adds
 

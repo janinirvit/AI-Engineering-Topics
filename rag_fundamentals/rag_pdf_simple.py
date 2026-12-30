@@ -103,22 +103,22 @@ class SimpleRAGSystem:
         self.collection = self.setup_collection()
 
     def setup_embedding_functions(self):
-            try:
-                if self.embedding_model == "openai":
-                    self.embedding_function = embedding_functions.OpenAIEmbeddingFunction(
-                        api_key=api_key, model_name="text-embedding-3-small"
-                    )
-                elif self.embedding_model == "chroma":
-                    self.embedding_function = embedding_functions.DefaultEmbeddingFunction()
-                elif self.embedding_model == "nomic":
-                    self.embedding_function = embedding_functions.OpenAIEmbeddingFunction(
-                        api_key=api_key, api_base=os.getenv("NOMIC_API_BASE"), model_name="nomic-embed-text"
-                    )
-                else:
-                    self.embedding_function = embedding_functions.DefaultEmbeddingFunction()
-            except Exception as e:
-                print(f"Error setting up embedding function: {e}")
+        try:
+            if self.embedding_model == "openai":
+                self.embedding_function = embedding_functions.OpenAIEmbeddingFunction(
+                    api_key=api_key, model_name="text-embedding-3-small"
+                )
+            elif self.embedding_model == "chroma":
                 self.embedding_function = embedding_functions.DefaultEmbeddingFunction()
+            elif self.embedding_model == "nomic":
+                self.embedding_function = embedding_functions.OpenAIEmbeddingFunction(
+                    api_key=api_key, api_base=os.getenv("NOMIC_API_BASE"), model_name="nomic-embed-text"
+                )
+            else:
+                self.embedding_function = embedding_functions.DefaultEmbeddingFunction()
+        except Exception as e:
+            print(f"Error setting up embedding function: {e}")
+            self.embedding_function = embedding_functions.DefaultEmbeddingFunction()
 
     def setup_collection(self):
         print(f"Setting up collection for embedding model: {self.embedding_model}")
@@ -212,8 +212,6 @@ class SimpleRAGSystem:
             return f"Error generating response: {e}"
 
 
-
-
 def streamlit_app():
 
     st.title("RAG Pipeline for Space Facts")
@@ -274,7 +272,7 @@ def streamlit_app():
                     # Generate Response
                     response = st.session_state.rag_system.generate_response(query, results["documents"])
                     if response:
-                        #Display resonse
+                        # Display resonse
                         st.markdown("### Answer")
                         st.write(response)
 

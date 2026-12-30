@@ -3,8 +3,8 @@ from typing import Annotated, TypedDict
 
 from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
-from langgraph.graph import END, StateGraph
-from openai import OpenAI
+from langgraph.graph import StateGraph
+from langgraph.graph.message import add_messages
 
 # Load environment variables from .env file
 load_dotenv()
@@ -14,12 +14,8 @@ openai_key = os.getenv("OPENAI_API_KEY")
 
 llm_name = "gpt-6-luna"  # gpt-4o-mini shuts down Jan 14, 2027
 
-client = OpenAI(api_key=openai_key)
+# client = OpenAI(api_key=openai_key)
 model = ChatOpenAI(api_key=openai_key, model=llm_name, reasoning_effort="none")
-
-
-# STEP 1: Build a Basic Chatbot
-from langgraph.graph.message import add_messages
 
 
 class State(TypedDict):
@@ -53,8 +49,8 @@ graph_builder.set_finish_point("bot")
 # STEP 5: Compile the graph
 graph = graph_builder.compile()
 
-# res = graph.invoke({"messages": ["Hello, how are you?"]})
-# print(res["messages"])
+res = graph.invoke({"messages": ["Hello, how are you?"]})
+print(res["messages"])
 
 while True:
     user_input = input("User: ")

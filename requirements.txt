@@ -28,3 +28,7 @@ langchain_chroma
 cohere
 torch
 sentence-transformers
+
+# langgraph
+langgraph
+tavily-python

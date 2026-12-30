@@ -142,7 +142,7 @@ class VoiceGenerator:
 
             print(f"DEBUG: Generating voice for '{selected_voice_name}' with voice_id: {voice_id}")
             print(f"DEBUG: Text length: {len(text)} characters")
-            print(f"DEBUG: Using model: eleven_multilingual_v2")
+            print("DEBUG: Using model: eleven_multilingual_v2")
 
             # Generate audio using the client with correct voice_id
             audio_generator = self.client.text_to_speech.convert(
